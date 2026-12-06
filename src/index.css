@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #091e42;
+  --color-berry: #a53e5a;
+  --color-berry-600: #8c304b;
+  --color-blush: #f8eef1;
+  --color-blush-2: #f3e1e6;
+  --color-ink: #0b0b0c;
+  --color-muted: #5b6475;
+  --color-line: #ebe7e9;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --ease-out-expo: cubic-bezier(.22,1,.36,1);
+}
+
+html { background: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; color: var(--color-navy); background: #fff; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-berry); color: #fff; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.rise { animation: rise 1s var(--ease-out-expo) both; }
+@keyframes rise { from { opacity: 0; filter: blur(8px); transform: translateY(18px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes ticker-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes ping { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2.4); opacity: 0; } }
+.marquee:hover .track { animation-play-state: paused; }
+
+/* faint contour lines, like the pink panel on their page */
+.contours { background-image:
+  radial-gradient(120% 80% at 100% 0%, rgba(165,62,90,.10), transparent 60%),
+  repeating-radial-gradient(circle at 85% 10%, transparent 0 22px, rgba(165,62,90,.07) 22px 23px); }
+
+.node { cursor: pointer; }
+.node circle { transition: r .3s var(--ease-out-expo), opacity .4s; }
+.node:hover circle { stroke: #091e42; stroke-width: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .track, [data-anim] { animation: none !important; }
+}
